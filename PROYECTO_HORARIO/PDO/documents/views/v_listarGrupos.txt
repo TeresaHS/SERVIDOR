@@ -1,0 +1,14 @@
+V_LISTARGRUPOS.PHP
+
+Muestra la lista de grupos en una tabla.
+
+Recibe $datos['grupos'] (todos los grupos) y $datos['g'] (el objeto Grupo para llamar a tieneHorario()).
+
+Para cada grupo:
+- Pinto el código y el nombre.
+- Si tiene horario, muestro el botón Ver (verHorario). Si el rol es admin, también muestro el botón ✎ (pendiente).
+- Si no tiene horario, muestro el botón + (altaHorarioModulos) solo si el rol es admin.
+
+El botón de cerrar sesión está en el nav y solo aparece si hay sesión iniciada.
+
+El enlace + está oculto para el rol público ('p'), para que no puedan dar de alta horarios.

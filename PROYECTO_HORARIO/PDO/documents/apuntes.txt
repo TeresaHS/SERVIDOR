@@ -1,0 +1,130 @@
+ATRIBUTOS EN UNA CLASE EN PHP
+=============================
+
+class Persona {
+    public string $nombre;
+    private int $edad;
+    protected string $correo = 'sin_correo@ejemplo.com';
+}
+
+Visibilidad y acceso desde fuera de la clase:
+- public $nombre   -> se accede con $obj->nombre
+
+_______________________________________________________________________________
+
+INDEX.PHP - INTENTO INICIAL
+===========================
+
+<?php
+    $controlador = $_GET['controlador'] ?? 'C_horario';
+    $metodo = $_GET['metodo'] ?? 'listadoGrupos';
+    $ruta = __DIR__ .'/controladores/'.$controlador.'.php';
+    if (!file_exists($ruta)) {
+        http_response_code(404);
+        echo 'Controlador no encontrado';
+        exit;
+    }
+    require $ruta;
+    $objControlador = new $controlador();
+    $datos = $objControlador->$metodo();
+    require $objControlador->vista;
+?>
+
+_______________________________________________________________________________
+
+ALTA DE HORARIO CON PROFESOR DUPLICADO
+======================================
+
+FORMA ANTIGUA (con try/catch y mysqli):
+[bloque de código antiguo]
+
+POR QUÉ LO CAMBIÉ:
+Usaba try/catch porque los modelos hacían query() directamente y, con mysqli_report(...), cualquier error de SQL lanzaba una mysqli_sql_exception. El try/catch la cogía y yo miraba $e->getCode() para saber si era 1062.
+
+Ahora los modelos usan el método ejecutar($sql) de la clase Conexion, que ya captura la excepción y devuelve un array:
+['ok' => false, 'error' => '...', 'codigo' => 1062, 'resultado' => null]
+
+Por eso en guardarHorario() ya no uso try/catch. Compruebo $res['ok'] después de cada llamada y leo $res['codigo'] para saber si el error es 1062. Si falla, hago deshacerTransaccion() a mano y salgo.
+
+La ventaja es que el controlador no necesita saber si el modelo usa mysqli o PDO: siempre recibe un array con 'ok', 'error' y 'codigo'.
+
+_______________________________________________________________________________
+
+MIGRACIÓN A PDO (ya hecha)
+==========================
+
+He migrado la clase Conexion a PDO. Los controladores y los modelos no han cambiado (salvo los 3 métodos que usaban num_rows/fetch_assoc directamente).
+
+Cambios en Conexion.php:
+- La conexión ahora es:
+    $dsn = "mysql:host=".SERVIDOR.";dbname=".BBDD.";charset=utf8mb4";
+    $this->conexion = new PDO($dsn, USUARIO, PASSWORD);
+    $this->conexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+- Las transacciones son beginTransaction(), commit() y rollBack() (con B mayúscula).
+
+- En ejecutar($sql), el catch es de PDOException. Para seguir teniendo el código de MySQL real (1062, 1451...), devuelvo $e->errorInfo[1] en lugar de $e->getCode() (que devuelve el SQLSTATE, por ejemplo '23000').
+
+- fetchTodo($sql) usa fetch(PDO::FETCH_ASSOC) dentro del while.
+
+- fetchUno($sql) ya no puede usar num_rows. Hace fetch(PDO::FETCH_ASSOC) y comprueba si devuelve false.
+
+- existe($sql) es nuevo. Devuelve true si hay al menos una fila y false si no. Lo uso en tieneHorario() y estaEnHorario() para no repetir el fetch en los modelos.
+
+- ejecutar($sql, $params = []) ahora acepta parámetros para usar prepare() y execute(). Esto permite usar consultas preparadas en los modelos.
+
+Cambios en los modelos:
+- Grupo::tieneHorario(): usa existe($sql, [$id]).
+- Modulo::estaEnHorario(): usa existe($sql, [$id]).
+- Horario::porGrupo(): sigue usando ejecutar() y un while(fetch(PDO::FETCH_ASSOC)) manual, porque necesita reindexar el resultado como [idHora][dia]. No usa fetchTodo() porque fetchTodo() no reindexa.
+
+NOTA IMPORTANTE SOBRE EL ERROR 1062:
+Con mysqli, $e->getCode() devolvía 1062.
+Con PDO, $e->getCode() devuelve '23000' (SQLSTATE).
+Por eso en ejecutar() uso $e->errorInfo[1], que sí devuelve 1062.
+Así en C_horario.php el if($res['codigo'] == 1062) sigue funcionando igual.
+
+_______________________________________________________________________________
+
+DIFERENCIAS DE CÓDIGO: MYSQLI vs PDO
+====================================
+
+A continuación pongo las líneas de código que cambian entre la versión antigua (MySQLi) y la actual (PDO).
+
+CONEXIÓN
+MySQLi:
+$conexion = new mysqli(SERVIDOR, USUARIO, PASSWORD, BBDD);
+$conexion->set_charset("utf8");
+
+PDO:
+$dsn = "mysql:host=".SERVIDOR.";dbname=".BBDD.";charset=utf8mb4";
+$conexion = new PDO($dsn, USUARIO, PASSWORD);
+$conexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+TRANSACCIONES
+MySQLi: begin_transaction(), commit(), rollback()
+PDO: beginTransaction(), commit(), rollBack()
+
+CONSULTAS PREPARADAS
+MySQLi:
+$stmt = $conexion->prepare("SELECT * FROM usuarios WHERE correo = ?");
+$stmt->bind_param("s", $correo);
+$stmt->execute();
+$resultado = $stmt->get_result();
+
+PDO:
+$stmt = $conexion->prepare("SELECT * FROM usuarios WHERE correo = ?");
+$stmt->execute([$correo]);
+$resultado = $stmt->fetch(PDO::FETCH_ASSOC);
+
+CÓDIGO DE ERROR
+MySQLi: $e->getCode() devuelve 1062.
+PDO: $e->getCode() devuelve '23000' (SQLSTATE). Para obtener 1062, uso $e->errorInfo[1].
+
+NÚMERO DE FILAS
+MySQLi: $resultado->num_rows
+PDO: No hay num_rows. Hago fetch() y compruebo si devuelve false.
+
+OBTENER FILAS
+MySQLi: fetch_assoc()
+PDO: fetch(PDO::FETCH_ASSOC)

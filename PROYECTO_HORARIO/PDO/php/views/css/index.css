@@ -1,0 +1,516 @@
+@import url('https://fonts.googleapis.com/css2?family=League+Gothic&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+
+:root{
+    --color-azul-principal: #074595;
+    --color-azul-secundario: #226FD6;
+    --color-azul-claro: #85b0ff;
+    --color-azul-borde: rgb(49, 49, 174);
+    --color-azul-borde-tabla: #99acff;
+    --color-azul-fondo-suave: #CDD6FF;
+    --color-blanco: #ffffff;
+    --color-negro: #000000;
+    --color-gris-oscuro: #333333;
+    --color-gris-medio: #555555;
+    --color-gris-borde: rgb(78, 79, 78);
+    --color-gris-fondo: #E0E0E0;
+    --color-rojo: #b82c2c;
+    --color-rojo-confirmar: #C0392B;
+    --color-rojo-error: #d63321;
+    --color-verde-ok: green;
+    --color-texto-input: rgb(0, 6, 84);
+}
+
+*{
+    font-family: "Google Sans",'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+header{
+    border-bottom: 1px solid var(--color-azul-borde);
+}
+
+body{
+    margin: 0;
+}
+
+
+footer{
+    text-align: center;
+    padding: 20px 0px;
+}
+
+main{
+    min-height: 450px;
+}
+
+a{
+    text-decoration: none;
+}
+
+header{
+    font-size: 5px;
+    background-color: var(--color-blanco);
+}
+
+nav{
+    padding: 3em 5em;
+    font-weight: 500;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav li {
+    display: inline-block;
+    margin-right: 25px;
+    width: 130px;
+    height: 40px;
+    text-align: center;
+    align-content: center;
+    background-color: var(--color-azul-principal);
+    color: var(--color-blanco);
+    font-size: 16px;
+}
+
+nav li a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    line-height: 40px;
+    color: inherit;
+    text-decoration: none;
+    font-family: "Google Sans",'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+nav li:last-child {
+    float: right;
+    margin: 0px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--color-gris-oscuro);
+    font-family: sans-serif;
+}
+
+
+#indiceActivo{
+    color: var(--color-azul-principal);
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-azul-borde);
+}
+
+#volver{
+    position: sticky;
+    top: 20px;
+    margin-top: 0px;
+    margin-left: 20px;
+    display: inline-block;
+    color: var(--color-azul-principal);
+    font-weight: bolder;
+}
+
+h1{
+    text-align: center;
+    width: 100%;
+    font-size: 40px;
+}
+
+h2{
+    text-align: center;
+    width: 100%;
+    font-size: 20px;
+}
+
+#tablalistar{
+    border: 1px solid var(--color-gris-borde);
+    border-collapse: collapse;
+    margin: 20px auto;
+    width: 90%;
+    text-align: left;
+}
+
+#tablalistar tr{
+    height: 50px;
+}
+
+#tablalistar th, #tablalistar td{
+    padding: 0px 10px;
+    border: 1px solid var(--color-gris-borde);
+}
+
+#tablalistar th{
+    width: 100px;
+    color: var(--color-azul-principal);
+}
+
+#tablalistar td:nth-child(3) {
+    width: 200px;
+    text-align: center;
+}
+
+#tablalistar td a{
+    display: inline-block;
+    text-align: center;
+    width: 60px;
+    height: 35px;
+    align-content: center;
+    font-weight: bolder;
+}
+
+#tablalistar td a:nth-child(1) {
+    color: var(--color-blanco);
+    margin-right: 10px;
+    background-color: var(--color-rojo);
+}
+
+#tablalistar td a:nth-child(2) {
+    color: var(--color-blanco);
+    margin-right: 10px;
+    background-color: var(--color-azul-secundario);
+}
+
+#tablalistar td a:nth-child(3) {
+    color: var(--color-azul-secundario);
+    background-color: var(--color-azul-fondo-suave);
+}
+
+#tablalistar td a:only-child {
+    color: var(--color-gris-medio);
+    background-color: var(--color-gris-fondo);
+    width: 130px;
+    margin-right: 0;
+}
+
+
+/* ----------------------------------------------------------------------------------------- */
+
+#tablaHorario{
+    border: 1px solid var(--color-gris-borde);
+    border-collapse: collapse;
+    margin: 0 auto;
+    table-layout: fixed; /* reparte el ancho para que ocupe igual */
+    width: 90%;
+    text-align: left;
+}
+
+#tablaHorario tbody td p{
+    margin: 0;
+}
+
+#tablaHorario select{
+    display: block;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+#tablaHorario thead, #tablaHorario tr td:first-child{
+    background-color: var(--color-azul-fondo-suave);
+    font-weight: 700;
+    color: var(--color-azul-principal);
+}
+
+
+#tablaHorario th, #tablaHorario td{
+    padding: 0px 10px;
+    border: 1px solid var(--color-azul-borde-tabla);
+}
+
+
+#tablaHorario th, #tablaHorario td{
+    width: 16.66%;
+}
+
+#tablaHorario tr th:first-child, #tablaHorario tr td:first-child{
+    width: 100px;
+}
+
+#tablaHorario td, #tablaHorario th{
+    height: 50px;
+}
+
+#tablaHorario input[type="text"]{
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0px 0px 10px 0px;
+}
+
+#tablaHorario input[type="radio"]{
+    margin: 0px;
+    height: 10px;
+}
+
+#tablaHorario tbody td{
+    vertical-align: top;
+    padding: 10px;
+}
+
+#tablaHorario tbody{
+    margin: 0px;
+    font-size: 15px;
+}
+
+#tablaHorario th{
+    text-align: center;
+}
+
+/*------------------------------------------------*/
+
+#botonesEdicion{
+    text-align: right;
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+}
+
+#restablecer{
+    display: inline-block;
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+    padding: 10px;
+}
+
+#modificar{
+    display: inline-block;
+    background-color: var(--color-azul-secundario);
+    color: var(--color-blanco);
+    padding: 10px;
+}
+
+#restablecer, #modificar{
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+}
+
+
+/*---------------------------*/
+
+#anadirFila{
+    display: block;
+    width: 100px;
+    height: 40px;
+    margin: 0 auto;
+    background-color: var(--color-azul-secundario);
+    color: var(--color-blanco);
+    text-align: center;
+    align-content: center;
+    font-weight: bolder;
+    font-size: 20px;
+}
+
+/*------------------------------*/
+
+#formAlta{
+    width: 80%;
+    border: 1px solid var(--color-azul-secundario);
+    margin: auto;
+    padding: 10px;
+    display: flow-root;
+}
+
+#formAlta *{
+    display: block;
+}
+
+#formAlta input{
+    margin: 0 0 10px 0;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+
+#formAlta input[type="submit"]{
+    color: var(--color-blanco);
+    background-color: var(--color-azul-principal);
+    border: none;
+    padding: 5px;
+    width: auto;
+    float: right;
+    margin: 10px 0 0 0;
+}
+
+/*------------------------------------------------*/
+
+.mensaje-ok{
+    color: var(--color-verde-ok);
+    text-align: center;
+    font-weight: bold;
+}
+.mensaje-error{
+    color: var(--color-rojo-error);
+    text-align: center;
+    font-weight: bold;
+}
+
+/*------------------------------------------------*/
+
+#botonesConfirmar{
+    text-align: center;
+    margin: 30px 0;
+}
+
+#cancelar{
+    display: inline-block;
+    padding: 10px 20px;
+    margin-right: 15px;
+    background-color: var(--color-azul-principal);
+    color: var(--color-blanco);
+}
+
+#confirmar{
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--color-rojo-confirmar);
+    color: var(--color-blanco);
+}
+
+#mensaje{
+    text-align: center;
+}
+
+#cuerpoInicio{
+    background-color: var(--color-azul-principal);
+}
+
+#cajaInicio {
+    position: relative;
+    padding: 40px 5%;
+    box-sizing: border-box;
+    min-height: 80vh;
+}
+
+#cajaInicioIzq {
+    position: absolute;
+    left: 5%;
+    top: 40px;
+    width: 45%;
+    box-sizing: border-box;
+}
+
+#cajaInicioIzq *{
+    text-align: left;
+    color: var(--color-blanco);
+}
+
+#cajaInicioIzq h1 {
+    font-size: 100px;
+    margin: 0 0 15px 0;
+    font-family: "League Gothic", "Google Sans", sans-serif;
+    font-weight: 400;
+}
+
+#cajaInicioIzq h2 {
+    margin: 0;
+}
+
+#cajaInicioDer {
+    position: absolute;
+    right: 5%;
+    bottom: 0px;
+    width: 45%;
+    box-sizing: border-box;
+    text-align: right;
+}
+
+#cajaInicioDer img {
+    width: 300px;
+    max-width: 480px;
+    height: auto;
+}
+
+.cuerpoLogin {
+    background-color: var(--color-azul-principal);
+    min-height: 100vh;
+    flex-direction: column;
+    margin: 0;
+}
+
+.cuerpoLogin main {
+    padding: 40px 0;
+    align-items: center;
+    justify-content: center;
+}
+
+#formSesion{
+    width: 100%;
+    box-sizing: border-box;
+    width: 500px;
+    margin: auto;
+    padding: 20px;
+    display: flow-root;
+    background-color: var(--color-azul-principal);
+}
+
+#formSesion *{
+    display: block;
+    color: var(--color-blanco);
+}
+
+#formSesion input{
+    margin: 0 0 10px 0;
+    box-sizing: border-box;
+    width: 100%;
+    color: var(--color-texto-input);
+    height: 35px;
+    padding: 0 0 0 10px;
+}
+
+
+#formSesion input[type="submit"]{
+    color: var(--color-blanco);
+    background-color: var(--color-azul-claro);
+    border: none;
+    padding: 5px;
+    display: inline;
+    margin: 10px 0 0 0;
+    text-align: center;
+    font-weight: bold;
+}
+
+#formSesion input[type="submit"]:hover{
+    cursor: pointer;
+}
+
+.cuerpoLogin header > div {
+    padding: 20px 40px;
+    color: var(--color-azul-principal);
+}
+
+.cuerpoLogin header h1 {
+    text-align: left;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.cuerpoLogin header span {
+    font-size: 0.9rem;
+    color: var(--color-gris-medio);
+}
+
+.cuerpoLogin main > h1 {
+    color: var(--color-blanco);
+    margin-top: 40px;
+}
+
+.cuerpoLogin .mensaje-error {
+    text-align: center;
+}
+
+.cuerpoLogin footer {
+    color: var(--color-blanco);
+    padding: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.cuerpoLogin footer p {
+    margin: 0;
+}

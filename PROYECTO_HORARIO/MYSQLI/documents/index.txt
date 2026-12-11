@@ -1,0 +1,13 @@
+INDEX.PHP
+
+Es el punto de entrada de la aplicación. Aquí controlo la sesión y el enrutamiento.
+
+Lo primero que hago es session_start() para poder usar $_SESSION.
+
+Después cargo config.php y compruebo si el controlador que se pide es distinto de C_login. Si no hay sesión iniciada ($_SESSION['correo']), redirijo al login con header() y exit.
+
+Luego hago el control de acceso por rol. Si el rol es 'p' (público), solo dejo acceder a ciertos controladores y métodos (C_inicio::inicio, C_horario::listarGrupos, C_horario::verHorario, C_login::cerrarSesion). Si intenta acceder a otra cosa, lo redirijo al listado de grupos.
+
+Después compruebo que existe el archivo del controlador y que existe el método dentro de la clase. Si no, devuelvo un 404.
+
+Finalmente, instancio el controlador, llamo al método, compruebo que ha definido una vista (si no, error 500) y cargo la vista.

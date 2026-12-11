@@ -1,0 +1,14 @@
+C_LOGIN.PHP
+
+Aquí gestiono todo lo relacionado con la sesión: mostrar el formulario, procesar el login y cerrar sesión.
+
+mostrarLogin() carga v_login.php. Si ya hay sesión ($_SESSION['correo']), redirige al inicio con header().
+
+procesarLogin() recoge el correo y la contraseña del POST. Si están vacíos, vuelve a mostrar el login con un mensaje de error. Si no, llama a Usuario::login(). Si no devuelve nada, el usuario o la contraseña están mal. Si devuelve un usuario, guardo $_SESSION['correo'] y $_SESSION['rol'], y redirijo al inicio.
+
+cerrarSesion() usa session_unset() para borrar las variables de sesión en memoria, session_destroy() para destruir la sesión en el servidor, y redirige al login.
+
+Uso header() por tres motivos:
+1. Para que el navegador cambie de página de verdad (la URL cambia).
+2. Para evitar que se reenvíe el formulario si el usuario recarga con F5.
+3. Para cortar la ejecución de forma segura con exit; después de header().

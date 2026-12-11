@@ -1,0 +1,21 @@
+CONEXION.PHP
+
+Aquí guardo la conexión a la base de datos. Ahora uso PDO.
+
+En el constructor creo el DSN (mysql:host=...;dbname=...;charset=utf8mb4) y pongo PDO::ATTR_ERRMODE a ERRMODE_EXCEPTION. Así, si hay un error de SQL, PDO me lanza una PDOException en vez de un warning.
+
+Los tres métodos de transacción (empezar, confirmar, deshacer) los uso en guardarHorario() para que, si algo falla, no se quede el horario a medias. Con PDO son beginTransaction(), commit() y rollBack() (con B mayúscula).
+
+ejecutar($sql, $params = []) es la base de todo. Ahora acepta un segundo parámetro para las consultas preparadas. Si le paso parámetros, usa prepare() y execute(). Si no, usa query(). Devuelve un array con:
+- ok: true o false
+- error: el mensaje de error si falla
+- codigo: el código de error real de MySQL (1062, 1451...), que saco de $e->errorInfo[1]
+- resultado: el objeto PDOStatement
+
+Así, en los modelos, puedo usar consultas preparadas (para evitar inyecciones SQL) y en los controladores hacer if(!$res['ok']) sin usar try/catch.
+
+fetchTodo($sql, $params = []) me devuelve un array de filas (para SELECT de muchos) usando fetch(PDO::FETCH_ASSOC).
+
+fetchUno($sql, $params = []) me devuelve una sola fila (para SELECT de uno). Como PDO no tiene num_rows, hago fetch() y compruebo si devuelve false.
+
+existe($sql, $params = []) me devuelve true o false. Lo uso cuando solo me interesa saber si hay al menos una fila (por ejemplo, en tieneHorario() y estaEnHorario()). Así no repito el fetch en los modelos.

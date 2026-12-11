@@ -1,0 +1,9 @@
+USUARIO.PHP
+
+Aquí gestiono el inicio de sesión. Es un modelo muy sencillo porque por ahora solo lo usa el desarrollador.
+
+Tengo los campos idUsuario, correo, password y rol. El rol puede ser 'a' (admin) o 'p' (público).
+
+Uso login($correo, $password) en C_login::procesarLogin() para comprobar si existe un usuario con ese correo y esa contraseña. La consulta es un SELECT con WHERE correo = ? AND password = ?, usando consultas preparadas.
+
+Por ahora no uso password_hash() porque estamos aprendiendo y la profesora nos ha dicho que comparemos directamente en el SELECT. Más adelante, cuando controle los roles bien, lo cambiaré para usar contraseñas hasheadas.

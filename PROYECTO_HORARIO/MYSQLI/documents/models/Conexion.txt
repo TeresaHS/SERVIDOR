@@ -1,0 +1,21 @@
+CONEXION.PHP
+
+Aquí guardo la conexión a la base de datos. Ahora uso MySQLi.
+
+En el constructor activo mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT) para que, si hay un error de SQL, me lance una excepción en vez de un warning. Así sé cuándo algo falla.
+
+Los tres métodos de transacción (empezar, confirmar, deshacer) los uso en guardarHorario() para que, si algo falla, no se quede el horario a medias. Con MySQLi son begin_transaction(), commit() y rollback().
+
+ejecutar($sql, $params = []) es la base de todo. Ahora acepta un segundo parámetro para las consultas preparadas. Si le paso parámetros, uso prepare(), bind_param() y execute(), y luego get_result(). Si no, uso query(). Devuelve un array con:
+- ok: true o false
+- error: el mensaje de error si falla
+- codigo: el código de error real de MySQL (1062, 1451...), que saco de $e->getCode()
+- resultado: el objeto mysqli_result
+
+Así, en los modelos, puedo usar consultas preparadas (para evitar inyecciones SQL) y en los controladores hacer if(!$res['ok']) sin usar try/catch.
+
+fetchTodo($sql, $params = []) me devuelve un array de filas (para SELECT de muchos) usando fetch_assoc().
+
+fetchUno($sql, $params = []) me devuelve una sola fila (para SELECT de uno). Compruebo num_rows y si es 0 devuelvo null.
+
+existe($sql, $params = []) me devuelve true o false. Lo uso cuando solo me interesa saber si hay al menos una fila (por ejemplo, en tieneHorario() y estaEnHorario()). Así no repito el fetch en los modelos.

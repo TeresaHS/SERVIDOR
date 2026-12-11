@@ -1,0 +1,9 @@
+V_LOGIN.PHP
+
+Es el formulario de inicio de sesión. Tiene un header con el nombre del proyecto y un footer con mis datos.
+
+El formulario tiene dos campos: usuario (correo) y contraseña. Al enviar, va a C_login::procesarLogin().
+
+Si hay un mensaje de error (por ejemplo, "Usuario o contraseña incorrectos"), lo muestro arriba en rojo.
+
+Uso la clase cuerpoLogin en el body para darle el fondo azul y centrar el formulario con CSS.
